@@ -1,0 +1,52 @@
+[project]
+name = "esp32-project-starter"
+version = "0.1.0"
+description = "A basic ESP32 project starter"
+readme = "README.md"
+requires-python = ">=3.14"
+[dependency-groups]
+dev = [
+    "esptool>=5.2.0",
+    "mpremote>=1.28.0",
+    "ruff>=0.15.11",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache",
+]
+
+[tool.ruff.lint]
+# Select error codes to enforce
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes
+    "I",      # isort
+    "N",      # pep8-naming
+    "UP",     # pyupgrade
+    "PIE",    # flake8-pie
+    "RUF",    # Ruff-specific rules
+]
+
+# Ignore rules that are too strict for embedded development
+ignore = [
+    "E501",   # Line too long (handled by formatter)
+    "E731",   # Do not assign lambda (sometimes necessary)
+]
+
+[tool.ruff.lint.isort]
+# Sort imports
+known-first-party = ["main", "config"]
+
+[tool.ruff.format]
+# Formatting options
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
